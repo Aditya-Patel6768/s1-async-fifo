@@ -1,0 +1,20 @@
+name: RTL Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build pinned toolchain container
+        run: docker build -t rtl-toolchain:2026-12-06 .
+
+      - name: Run Lint, Sim, and Formal
+        run: make lint && make sim && make formal
